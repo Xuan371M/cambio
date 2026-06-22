@@ -1,5 +1,7 @@
+import { useEffect } from 'react'
 import { AD_SLOT_BODY, AD_SLOT_LABEL, AD_SLOT_REMOVE } from '../copy'
 import { adsEnabled } from '../purchase/entitlements'
+import { removeBannerAd, showBannerAd } from '../ads/banner'
 
 type AdSlotProps = {
   unlocked: boolean
@@ -7,7 +9,20 @@ type AdSlotProps = {
 }
 
 export default function AdSlot({ unlocked, onRemoveAds }: AdSlotProps) {
-  if (!adsEnabled(unlocked)) {
+  const show = adsEnabled(unlocked)
+
+  useEffect(() => {
+    if (!show) {
+      removeBannerAd()
+      return
+    }
+    showBannerAd()
+    return () => {
+      removeBannerAd()
+    }
+  }, [show])
+
+  if (!show) {
     return null
   }
 
