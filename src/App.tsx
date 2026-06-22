@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import './fonts.css'
 import './App.css'
 import { APP_NAME, APP_TAGLINE, NAV_ADD, NAV_BOARD, NAV_SETTINGS } from './copy'
 import BoardScreen from './screens/BoardScreen'
@@ -41,11 +42,16 @@ export default function App() {
 
   return (
     <div className="app">
+      <div className="paper-grain" aria-hidden="true" />
       <header className="app-bar">
         <div className="app-wordmark">
           <span className="app-name">{APP_NAME}</span>
           <span className="app-tagline">{APP_TAGLINE}</span>
         </div>
+        <span className="app-stamp" aria-hidden="true">
+          <span className="app-stamp-arrows">FX</span>
+          <span className="app-stamp-line">bureau de change</span>
+        </span>
       </header>
 
       <main className="app-main">
