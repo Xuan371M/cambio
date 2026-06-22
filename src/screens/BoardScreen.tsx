@@ -20,6 +20,7 @@ import {
 } from '../copy'
 import { convertPinned, formatMoney } from '../logic/convert'
 import { findCurrency } from '../logic/currencies'
+import FlipNumber from '../components/FlipNumber'
 import type { RatesState } from '../state/useRates'
 
 type BoardScreenProps = {
@@ -139,10 +140,10 @@ export default function BoardScreen({ rates, onAdd, onChooseBase }: BoardScreenP
                     {row.amount === null ? (
                       <span className="rate-missing">{BOARD_UNAVAILABLE}</span>
                     ) : (
-                      <>
+                      <span className="rate-board">
                         <span className="rate-symbol">{symbolFor(row.code)}</span>
-                        {formatMoney(row.amount, row.code)}
-                      </>
+                        <FlipNumber value={formatMoney(row.amount, row.code)} />
+                      </span>
                     )}
                   </span>
                 </button>

@@ -414,9 +414,83 @@ body {
   color: var(--ink);
 }
 
+.rate-board {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 6px 11px;
+  background: var(--board);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(241, 236, 224, 0.06);
+}
+
+.rate-board .rate-symbol {
+  color: var(--accent-soft);
+}
+
 .rate-symbol {
   font-size: 13px;
   color: var(--ink-faint);
+}
+
+.flap {
+  display: inline-flex;
+  align-items: stretch;
+  color: var(--bone);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.flap-value {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.flap-sep {
+  display: inline-flex;
+  align-items: flex-end;
+  padding: 0 1px;
+  white-space: pre;
+}
+
+.flap-cell {
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1.16em;
+  overflow: hidden;
+  text-align: center;
+}
+
+.flap-reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(0);
+}
+
+.flap-armed .flap-reel {
+  transition: transform 460ms var(--ease);
+}
+
+.flap-digit {
+  display: block;
+  height: 1.16em;
+  line-height: 1.16em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flap-armed .flap-reel {
+    transition: none;
+  }
 }
 
 .rate-missing {
