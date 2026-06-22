@@ -44,9 +44,9 @@ describe('web and dev build', () => {
     expect(await restorePlus()).toBe('granted')
   })
 
-  it('grants on native when no facade is wired yet', async () => {
+  it('grants on native when the store plugin is unavailable', async () => {
     nativePlatform = true
-    pluginAvailable = true
+    pluginAvailable = false
     expect(await requestPlus()).toBe('granted')
   })
 })
