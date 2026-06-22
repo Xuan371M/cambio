@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import {
   ABOUT_BODY,
   APP_VERSION,
@@ -5,6 +6,15 @@ import {
   DATELINE_PENDING,
   DATELINE_PREFIX,
   NAV_SETTINGS,
+  PLUS_BENEFIT_ADS,
+  PLUS_BENEFIT_ONCE,
+  PLUS_BODY,
+  PLUS_DONE_BODY,
+  PLUS_DONE_TITLE,
+  PLUS_RESTORE,
+  PLUS_SECTION_LABEL,
+  PLUS_UNAVAILABLE,
+  PLUS_UNLOCK,
   REFRESH_ACTION,
   REFRESH_BUSY,
   SETTINGS_ABOUT_LABEL,
@@ -34,7 +44,27 @@ function nameFor(code: string): string {
 }
 
 export default function SettingsScreen({ rates, onChooseBase }: SettingsScreenProps) {
-  const { settings, snapshot, loading, refresh, reorderPinned, removePinned } = rates
+  const { settings, snapshot, loading, refresh, reorderPinned, removePinned, unlocked, unlockPlus, restorePurchase } =
+    rates
+  const [plusMessage, setPlusMessage] = useState('')
+
+  function handleUnlock() {
+    setPlusMessage('')
+    void unlockPlus().then((result) => {
+      if (result !== 'granted') {
+        setPlusMessage(PLUS_UNAVAILABLE)
+      }
+    })
+  }
+
+  function handleRestore() {
+    setPlusMessage('')
+    void restorePurchase().then((result) => {
+      if (result !== 'granted') {
+        setPlusMessage(PLUS_UNAVAILABLE)
+      }
+    })
+  }
 
   function ratesLine() {
     if (snapshot !== null && snapshot.date.length > 0) {
@@ -49,6 +79,33 @@ export default function SettingsScreen({ rates, onChooseBase }: SettingsScreenPr
   return (
     <section className="screen settings-screen">
       <h2 className="screen-title">{NAV_SETTINGS}</h2>
+
+      <div className="settings-group">
+        <span className="section-label">{PLUS_SECTION_LABEL}</span>
+        {unlocked ? (
+          <div className="plus-done">
+            <span className="plus-done-title">{PLUS_DONE_TITLE}</span>
+            <p className="plus-done-body">{PLUS_DONE_BODY}</p>
+          </div>
+        ) : (
+          <div className="plus-offer">
+            <p className="plus-body">{PLUS_BODY}</p>
+            <ul className="plus-benefits">
+              <li className="plus-benefit">{PLUS_BENEFIT_ADS}</li>
+              <li className="plus-benefit">{PLUS_BENEFIT_ONCE}</li>
+            </ul>
+            <div className="plus-actions">
+              <button type="button" className="action-primary" onClick={handleUnlock}>
+                {PLUS_UNLOCK}
+              </button>
+              <button type="button" className="action-secondary" onClick={handleRestore}>
+                {PLUS_RESTORE}
+              </button>
+            </div>
+            {plusMessage.length > 0 ? <p className="plus-note">{plusMessage}</p> : null}
+          </div>
+        )}
+      </div>
 
       <div className="settings-group">
         <span className="section-label">{SETTINGS_BASE_LABEL}</span>

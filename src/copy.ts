@@ -86,3 +86,28 @@ export const ABOUT_BODY =
   'Cambio is a fast currency converter for travelers and shoppers. Pin the currencies you care about, type one amount, and read them all at a glance. It works offline with the last cached rates.'
 
 export const SETTINGS_VERSION_LABEL = 'version'
+
+export const PLUS_SECTION_LABEL = 'Cambio Plus'
+
+export const PLUS_BODY =
+  'A one-time unlock. The converter, the board, and offline rates stay free for everyone. Plus simply removes the ad banner.'
+
+export const PLUS_BENEFIT_ADS = 'Removes the banner ad'
+
+export const PLUS_BENEFIT_ONCE = 'One-time purchase, no subscription'
+
+export const PLUS_UNLOCK = 'Unlock Cambio Plus'
+
+export const PLUS_RESTORE = 'Restore'
+
+export const PLUS_DONE_TITLE = 'Unlocked'
+
+export const PLUS_DONE_BODY = 'You have Cambio Plus. The banner is gone and the converter stays ad free.'
+
+export const PLUS_UNAVAILABLE = 'The store is not available right now. Try again in a moment.'
+
+export const AD_SLOT_LABEL = 'advertisement'
+
+export const AD_SLOT_BODY = 'Sponsored space'
+
+export const AD_SLOT_REMOVE = 'remove ads'

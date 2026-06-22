@@ -56,7 +56,12 @@ export default function App() {
 
       <main className="app-main">
         {tab === 'board' ? (
-          <BoardScreen rates={rates} onAdd={openAdd} onChooseBase={openBase} />
+          <BoardScreen
+            rates={rates}
+            onAdd={openAdd}
+            onChooseBase={openBase}
+            onRemoveAds={() => setTab('settings')}
+          />
         ) : (
           <SettingsScreen rates={rates} onChooseBase={openBase} />
         )}

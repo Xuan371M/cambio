@@ -3,6 +3,7 @@ import { getRates, isSnapshotStale, refreshRates } from '../logic/ratesService'
 import { isKnownCurrency } from '../logic/currencies'
 import { loadSettings, loadSnapshot, saveSettings } from '../storage/store'
 import { type RatesSnapshot, type Settings } from '../logic/types'
+import { requestPlus, restorePlus, type UnlockResult } from '../purchase/purchase'
 
 export type RatesState = {
   ready: boolean
@@ -16,6 +17,8 @@ export type RatesState = {
   removePinned: (code: string) => void
   reorderPinned: (from: number, to: number) => void
   setUnlocked: (value: boolean) => void
+  unlockPlus: () => Promise<UnlockResult>
+  restorePurchase: () => Promise<UnlockResult>
   refresh: () => Promise<void>
 }
 
@@ -111,6 +114,22 @@ export function useRates(): RatesState {
     [persist, settings],
   )
 
+  const unlockPlus = useCallback(async (): Promise<UnlockResult> => {
+    const result = await requestPlus()
+    if (result === 'granted') {
+      persist({ ...settings, unlocked: true })
+    }
+    return result
+  }, [persist, settings])
+
+  const restorePurchase = useCallback(async (): Promise<UnlockResult> => {
+    const result = await restorePlus()
+    if (result === 'granted') {
+      persist({ ...settings, unlocked: true })
+    }
+    return result
+  }, [persist, settings])
+
   const refresh = useCallback(async () => {
     setLoading(true)
     try {
@@ -137,6 +156,8 @@ export function useRates(): RatesState {
     removePinned,
     reorderPinned,
     setUnlocked,
+    unlockPlus,
+    restorePurchase,
     refresh,
   }
 }

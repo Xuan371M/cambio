@@ -52,6 +52,8 @@ function makeRates(overrides: Partial<RatesState> = {}): RatesState {
     removePinned: () => {},
     reorderPinned: () => {},
     setUnlocked: () => {},
+    unlockPlus: async () => 'granted',
+    restorePurchase: async () => 'granted',
     refresh: async () => {},
     ...overrides,
   }

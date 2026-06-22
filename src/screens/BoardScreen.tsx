@@ -21,12 +21,14 @@ import {
 import { convertPinned, formatMoney } from '../logic/convert'
 import { findCurrency } from '../logic/currencies'
 import FlipNumber from '../components/FlipNumber'
+import AdSlot from '../components/AdSlot'
 import type { RatesState } from '../state/useRates'
 
 type BoardScreenProps = {
   rates: RatesState
   onAdd: () => void
   onChooseBase: () => void
+  onRemoveAds?: () => void
 }
 
 function parseAmount(value: string): number {
@@ -47,8 +49,8 @@ function nameFor(code: string): string {
   return currency === undefined ? code : currency.name
 }
 
-export default function BoardScreen({ rates, onAdd, onChooseBase }: BoardScreenProps) {
-  const { settings, snapshot, loading, stale, refresh } = rates
+export default function BoardScreen({ rates, onAdd, onChooseBase, onRemoveAds }: BoardScreenProps) {
+  const { settings, snapshot, loading, stale, refresh, unlocked } = rates
   const [amountText, setAmountText] = useState('100')
 
   const amount = parseAmount(amountText)
@@ -163,6 +165,8 @@ export default function BoardScreen({ rates, onAdd, onChooseBase }: BoardScreenP
           </button>
         </>
       )}
+
+      <AdSlot unlocked={unlocked} onRemoveAds={onRemoveAds} />
     </section>
   )
 }
